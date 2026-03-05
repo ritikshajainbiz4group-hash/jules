@@ -1,64 +1,51 @@
-# Supabase Task Manager
+# Resume Analyzer (RAG)
 
-A simple mini project demonstrating integration with Supabase for a Task Manager application built with React and TypeScript.
+A React and TypeScript application that uses LangChain and RAG (Retrieval-Augmented Generation) to read and analyze PDF resumes. Upload a resume, provide your OpenAI API key, and ask any questions about the resume content.
 
 ## Features
 
-- Fetch tasks from Supabase in real-time.
-- Add new tasks.
-- Toggle task completion status.
-- Delete tasks.
+- **PDF Parsing**: Uses `pdfjs-dist` to extract text from uploaded PDF files.
+- **RAG Pipeline**: Implements a full RAG workflow using LangChain:
+  - Text splitting with `RecursiveCharacterTextSplitter`.
+  - In-memory vector store with `MemoryVectorStore`.
+  - Question-answering with `ChatOpenAI` (GPT-4o-mini).
+- **Interactive Chat**: Ask specific questions about work experience, skills, or any other details in the resume.
 
 ## Setup Instructions
 
-### 1. Supabase Project Setup
+### 1. Prerequisites
 
-1. Create a new project at [Supabase](https://supabase.com/).
-2. Go to the **SQL Editor** in your Supabase dashboard.
-3. Run the following SQL to create the `tasks` table:
+- Node.js (v20 or higher)
+- An OpenAI API Key ([Get one here](https://platform.openai.com/))
 
-```sql
-create table tasks (
-  id bigint generated always as identity primary key,
-  title text not null,
-  is_completed boolean default false,
-  created_at timestamp with time zone default timezone('utc'::text, now()) not null
-);
-
--- Set up Row Level Security (RLS)
--- For this demo, we'll allow all operations (not recommended for production)
-alter table tasks enable row level security;
-
-create policy "Allow all operations for now"
-on tasks for all
-using (true)
-with check (true);
-```
-
-### 2. Environment Variables
-
-Create a `.env` file in the root directory of this project and add your Supabase credentials:
-
-```env
-VITE_SUPABASE_URL=your_supabase_project_url
-VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
-```
-
-You can find these in your Supabase project settings under **API**.
-
-### 3. Install and Run
+### 2. Install Dependencies
 
 ```bash
-# Install dependencies
 npm install
+```
 
-# Run the project in development mode
+### 3. Run the Application
+
+```bash
 npm run dev
 ```
 
+The application will be available at `http://localhost:5173`.
+
+### 4. How to Use
+
+1. Enter your **OpenAI API Key** in the input field.
+2. Upload a **PDF Resume**.
+3. Click **Process Resume**.
+4. Once processed, use the chat box to ask questions like "What are this person's top skills?" or "Summarize their work experience."
+
 ## Technologies Used
 
-- React
-- TypeScript
-- Vite
-- Supabase (@supabase/supabase-js)
+- **React** & **Vite**
+- **TypeScript**
+- **LangChain** ecosystem:
+  - `@langchain/core`
+  - `@langchain/openai`
+  - `@langchain/textsplitters`
+  - `langchain` (for chains and vector stores)
+- **pdfjs-dist** for PDF text extraction
